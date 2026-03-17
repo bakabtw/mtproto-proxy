@@ -1,0 +1,20 @@
+stages:
+  - build
+
+variables:
+  IMAGE_NAME: "$CI_REGISTRY_IMAGE"
+  IMAGE_TAG: "$CI_COMMIT_SHORT_SHA"
+
+before_script:
+  - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+
+build:
+  stage: build
+  script:
+    - docker build -t $IMAGE_NAME:stable-$IMAGE_TAG .
+    - docker tag $IMAGE_NAME:stable-$IMAGE_TAG $IMAGE_NAME:stable
+    - docker push $IMAGE_NAME:stable-$IMAGE_TAG
+    - docker push $IMAGE_NAME:stable
+  only:
+    - main
+
