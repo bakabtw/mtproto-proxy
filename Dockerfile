@@ -29,8 +29,4 @@ RUN mkdir -p /etc/telegram
 COPY --chmod=755 ./run.sh /run.sh
 COPY --from=builder /app/MTProxy/objs/bin/mtproto-proxy /usr/local/bin/mtproto-proxy
 
-# Pre-download configs
-RUN curl -s https://core.telegram.org/getProxyConfig -o /etc/telegram/backend.conf
-RUN curl -s https://core.telegram.org/getProxySecret -o /etc/telegram/secrets
-
 ENTRYPOINT ["/run.sh"]
