@@ -66,19 +66,19 @@ if [[ ! -z "$FAKETLS_DOMAIN" ]]; then
   fi
 fi
 
-# Update telegram backends
-CONFIG=/etc/telegram/backend.conf
-curl -s https://core.telegram.org/getProxyConfig -o $CONFIG || {
-  echo '[F] Cannot download proxy configuration from Telegram servers.'
-  exit 2
-}
+# # Update telegram backends
+# CONFIG=/etc/telegram/backend.conf
+# curl -s https://core.telegram.org/getProxyConfig -o $CONFIG || {
+#   echo '[F] Cannot download proxy configuration from Telegram servers.'
+#   exit 2
+# }
 
-# Update telegram secrets
-TG_SECRETS="/etc/telegram/secrets"
-curl -s https://core.telegram.org/getProxySecret -o $TG_SECRETS || {
-  echo '[F] Cannot download proxy secrets from Telegram servers.'
-  exit 2
-}
+# # Update telegram secrets
+# TG_SECRETS="/etc/telegram/secrets"
+# curl -s https://core.telegram.org/getProxySecret -o $TG_SECRETS || {
+#   echo '[F] Cannot download proxy secrets from Telegram servers.'
+#   exit 2
+# }
 
 # Determine the external and internal IP addresses
 IP="$(curl -s -4 "https://digitalresistance.dog/myIp")"
